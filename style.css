@@ -506,6 +506,54 @@ h2 span,
     padding-top: 20px;
 }
 
+@keyframes scroll-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@supports (animation-timeline: view()) {
+    .about-content,
+    .section-heading,
+    .service-card,
+    .why-content,
+    .testimonial-card,
+    .cta-content,
+    .footer-content {
+        animation: scroll-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+
+    .about-content,
+    .section-heading,
+    .service-card,
+    .why-content,
+    .testimonial-card,
+    .cta-content,
+    .footer-content {
+        animation: none !important;
+    }
+}
+
 /* Tablet Responsive */
 @media (max-width: 992px) {
     .hero-content,
